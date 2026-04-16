@@ -1,10 +1,6 @@
-﻿CC = gcc
+CC = gcc
 CFLAGS = -Wall -Wextra -g -Iinclude
-TARGET = bin/library.exe
-
-# Create directories if they don't exist
-$(shell if not exist bin mkdir bin)
-$(shell if not exist data mkdir data)
+TARGET = library.exe
 
 SRCS = src/main.c \
        src/algorithms/statistics.c \
@@ -19,16 +15,15 @@ OBJS = $(SRCS:.c=.o)
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-$(CC) $(OBJS) -o $(TARGET)
+	$(CC) $(OBJS) -o $(TARGET)
 
 %.o: %.c
-$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-del /Q $(OBJS) $(TARGET) 2>nul
-del /Q bin\*.exe 2>nul
+	rm -f $(OBJS) $(TARGET)
 
 run: $(TARGET)
-$(TARGET)
+	./$(TARGET)
 
 .PHONY: all clean run
