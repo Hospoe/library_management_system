@@ -1,0 +1,19 @@
+﻿# Compiled files
+*.exe
+*.o
+*.out
+bin/
+
+# Data files
+data/*.dat
+data/*.csv
+data/*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
